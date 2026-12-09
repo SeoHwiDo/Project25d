@@ -1,6 +1,6 @@
 {
-  "version": "V1",
-  "workId": "Project25d-V1",
+  "version": "V2",
+  "workId": "Project25d-V2",
   "gitRef": "refs/heads/main",
   "p4Stream": "//Project25d/main"
 }
