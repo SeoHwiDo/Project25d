@@ -6,6 +6,8 @@
 #include "BaseCharacter.h"
 #include "FlatCharacter.generated.h"
 class USceneComponent;
+class USpringArmComponent;
+class UCameraComponent;
 class UPaperFlipbookComponent;
 class UDirectionalAnimationComponent;
 UCLASS()
@@ -18,6 +20,12 @@ public:
 	AFlatCharacter();
 
 protected:
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
+	TObjectPtr<USpringArmComponent> CameraArm;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
+	TObjectPtr<UCameraComponent> ViewCamera;
+
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 	UPROPERTY(VisibleAnywhere, Category = "Animation")

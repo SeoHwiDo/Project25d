@@ -5,6 +5,8 @@
 
 #include "PaperFlipbookComponent.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/SpringArmComponent.h"
 #include "Component/DirectionalAnimationComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SceneComponent.h"
@@ -17,6 +19,18 @@ AFlatCharacter::AFlatCharacter()
 	PrimaryActorTick.bStartWithTickEnabled = true;
 	//틱 순서를 카메라 갱신 뒤로 설정
 	PrimaryActorTick.TickGroup = TG_PostUpdateWork;
+
+	// 카메라 회전과 캐릭터 기준 방향을 분리해 8방향 이동을 재생한다.
+	bUseControllerRotationYaw = false;
+	CameraArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm"));
+	CameraArm->SetupAttachment(GetCapsuleComponent());
+	CameraArm->TargetArmLength = 325.0f;
+	CameraArm->TargetOffset = FVector(0.0, 0.0, 45.0);
+	CameraArm->bUsePawnControlRotation = true;
+
+	ViewCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("ViewCamera"));
+	ViewCamera->SetupAttachment(CameraArm, USpringArmComponent::SocketName);
+	ViewCamera->bUsePawnControlRotation = false;
 	
 	BillboardPivot = CreateDefaultSubobject<USceneComponent>(TEXT("BillboardPivot"));
 	BillboardPivot->SetupAttachment(GetCapsuleComponent());
